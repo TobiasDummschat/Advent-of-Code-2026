@@ -9,6 +9,8 @@ with app.setup:
 
     from advent_2026.generics import Day, InputSchema
 
+    DAY = 1
+
 
 @app.class_definition
 class ParsedSchema(dy.Schema):
@@ -48,7 +50,7 @@ def part_two(data: dy.DataFrame[ParsedSchema]) -> str:
 
 @app.function
 def get_day() -> Day:
-    return Day(1, ParsedSchema, parse, part_one, part_two)
+    return Day(DAY, ParsedSchema, parse, part_one, part_two)
 
 
 @app.cell(expand_output=True)
