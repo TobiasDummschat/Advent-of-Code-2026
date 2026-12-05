@@ -3,7 +3,7 @@ import marimo
 __generated_with = "0.26.1"
 app = marimo.App()
 
-with app.setup:
+with app.setup(hide_code=True):
     import dataframely as dy
 
     from advent_2026.generics import Day, InputSchema
@@ -22,11 +22,21 @@ def parse(data: dy.DataFrame[InputSchema]) -> dy.DataFrame[ParsedSchema]:
 
 
 @app.function
+def part_one(data: dy.DataFrame[ParsedSchema]) -> str:
+    raise NotImplementedError
+
+
+@app.function
+def part_two(data: dy.DataFrame[ParsedSchema]) -> str:
+    raise NotImplementedError
+
+
+@app.function(hide_code=True)
 def get_day() -> Day:
-    return Day(DAY, ParsedSchema, parse, None, None)
+    return Day(DAY, ParsedSchema, parse, part_one, part_two)
 
 
-@app.cell(expand_output=True)
+@app.cell(hide_code=True, expand_output=True)
 def _():
     get_day().run(with_tests=True).md()
 

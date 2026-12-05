@@ -1,9 +1,9 @@
 import marimo
 
 __generated_with = "0.26.1"
-app = marimo.App(width="medium", sql_output="lazy-polars")
+app = marimo.App()
 
-with app.setup:
+with app.setup(hide_code=True):
     import dataframely as dy
     import polars as pl
 
@@ -48,12 +48,12 @@ def part_two(data: dy.DataFrame[ParsedSchema]) -> str:
     )
 
 
-@app.function
+@app.function(hide_code=True)
 def get_day() -> Day:
     return Day(DAY, ParsedSchema, parse, part_one, part_two)
 
 
-@app.cell(expand_output=True)
+@app.cell(hide_code=True, expand_output=True)
 def _():
     get_day().run(with_tests=True).md()
 

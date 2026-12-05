@@ -46,30 +46,28 @@ class Day[P: dy.Schema]:
     day: int
     schema: type[P]
     parse: Callable[[dy.DataFrame[InputSchema]], dy.DataFrame[P]]
-    part_one: Callable[[dy.DataFrame[P]], str] | None = None
-    part_two: Callable[[dy.DataFrame[P]], str] | None = None
+    part_one: Callable[[dy.DataFrame[P]], str]
+    part_two: Callable[[dy.DataFrame[P]], str]
 
     def extract(self, *, example: bool = False) -> dy.DataFrame[InputSchema]:
         filename = "example-input.txt" if example else "input.txt"
         path = DATA_DIR / f"day{self.day:0>2}" / filename
+        path.touch(exist_ok=True)
         return pl.read_lines(path).pipe(InputSchema.validate)
 
     def _get_solution(self, part: Part, *, example: bool) -> str | None:
         filename = "example-solution.txt" if example else "solution.txt"
         path = DATA_DIR / f"day{self.day:0>2}" / filename
+        path.touch(exist_ok=True)
         try:
             lines = path.read_text().splitlines()
             parts = list(filter(None, [line.strip() for line in lines]))
             return parts[part - 1]
-        except FileNotFoundError, IndexError:
+        except IndexError:
             return None
 
     def _get_solver(self, part: Part) -> Callable[[dy.DataFrame[P]], str]:
-        solver = [self.part_one, self.part_two][part - 1]
-        if solver is None:
-            msg = f"Not implemented: part {part}"
-            raise NotImplementedError(msg)
-        return solver
+        return [self.part_one, self.part_two][part - 1]
 
     def solve(self, part: Part, *, example: bool = False) -> str:
         return (
@@ -103,7 +101,7 @@ class Day[P: dy.Schema]:
 
         # Assert
         InputSchema.validate(result)
-        assert not result.is_empty()
+        assert not result.is_empty(), "File is empty"
 
     def _test_parse(self, *, example: bool) -> None:
         # Arrange
