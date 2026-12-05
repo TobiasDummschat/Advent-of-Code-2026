@@ -49,6 +49,7 @@ ignore = [
   "CPY001",  # copyright notices
   "D100",  # docstrings in managed marimo notebooks
   "D101",  # docstrings in managed marimo notebooks
+  "D102",  # docstrings in managed marimo notebooks
   "D103",  # docstrings in managed marimo notebooks
   "D104",  # docstrings in managed marimo notebooks
   "ANN001",  # missing return type fine for cells
