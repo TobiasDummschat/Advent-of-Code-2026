@@ -1,0 +1,54 @@
+[project]
+name = "advent-2026"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.15,<3.16"
+authors = [{ name = "Tobias Dummschat" }]
+dependencies = [
+  "marimo>=0.26.1",
+  "polars>=2.2.0",
+  "prek>=0.6.0",
+  "pytest>=9.2.0",
+  "pytest-cov>=7.1.0",
+  "ruff>=0.17.6",
+  "ty>=1.2.0",
+]
+
+[project.scripts]
+advent-2026 = "advent_2026:main"
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.commitizen]
+name = "cz_conventional_commits"
+tag_format = "v$version"
+version_scheme = "semver2"
+version_provider = "uv"
+update_changelog_on_bump = true
+major_version_zero = true
+
+[tool.pytest.ini_options]
+addopts = ["--cov", "src", "--cov-report", "term-missing", "--verbose"]
+testpaths = ["src"]  # tests in marimo notebooks
+
+[tool.ruff]
+target-version = "py315"
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+  "E501",  # Formatter mostly handles this, but might leave some lines longer
+  "COM812",  # The formatter already handles this and might conflict
+  "D203",  # incompatible with D211
+  "D213",  # incompatible with D212
+  "S101",  # assert is required in tests which we do in marimo here
+  "CPY001",  # copyright notices
+  "D100",  # docstrings in managed marimo notebooks
+  "D104",  # docstrings in managed marimo notebooks
+]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 5
