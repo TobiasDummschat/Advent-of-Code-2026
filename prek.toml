@@ -48,8 +48,8 @@ rev = "v1.11.4"
 repo = "https://github.com/astral-sh/ruff-pre-commit"
 rev = "v0.17.6"  # Ruff version.
 hooks = [
-  { id = "ruff-check", args = ["--fix"], types_or = ["python", "pyi"] },
   { id = "ruff-format", types_or = ["python", "pyi", "markdown"] },
+  { id = "ruff-check", args = ["--fix"], types_or = ["python", "pyi"] },
 ]
 
 [[repos]]
