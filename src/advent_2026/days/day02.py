@@ -5,6 +5,7 @@ app = marimo.App()
 
 with app.setup(hide_code=True):
     import dataframely as dy
+    import polars as pl
 
     from advent_2026.generics import Day, InputSchema
 
@@ -12,17 +13,30 @@ with app.setup(hide_code=True):
 
 
 @app.class_definition
-class ParsedSchema(dy.Schema): ...
+class ParsedSchema(dy.Schema):
+    go = dy.Integer(min=0, max=5)
 
 
 @app.function
 def parse(data: dy.DataFrame[InputSchema]) -> dy.DataFrame[ParsedSchema]:
-    return data.pipe(ParsedSchema.validate)
+    colors_to_ints = dict(zip("roygbv", range(6), strict=True))
+    return data.select(
+        InputSchema.line.col.str.split("")
+        .list.explode()
+        .replace_strict(colors_to_ints, return_dtype=pl.Int64)
+        .alias(ParsedSchema.go.name)
+    ).pipe(ParsedSchema.validate)
 
 
 @app.function
 def part_one(data: dy.DataFrame[ParsedSchema]) -> str:
-    return str(data.height)
+    return str(
+        pl.DataFrame({ParsedSchema.go.name: [0]})
+        .extend(data)
+        .select(diff=ParsedSchema.go.col.diff(1).mod(6).replace({0: 6}))
+        .sum()
+        .item(0, 0)
+    )
 
 
 @app.function

@@ -124,7 +124,9 @@ class Day[P: dy.Schema]:
         solution = solver(parsed)
 
         # Assert
-        assert isinstance(solution, str)
+        assert isinstance(solution, str), (
+            f"Expected result to be type 'str' but '{type(solution).__name__}'"
+        )
         if not expected:
             raise UnknownSolutionError(solution)
         assert solution == expected, f"Expected {expected} but got {solution}"
