@@ -13,21 +13,21 @@ with app.setup(hide_code=True):
 
 
 @app.class_definition
-class ParsedSchema(dy.Schema):
+class Containers(dy.Schema):
     id = dy.Integer()
 
 
 @app.function
-def parse(data: dy.DataFrame[InputSchema]) -> dy.DataFrame[ParsedSchema]:
-    return data.select(InputSchema.line.col.cast(int).alias(ParsedSchema.id.name)).pipe(
-        ParsedSchema.validate
+def parse(data: dy.DataFrame[InputSchema]) -> dy.DataFrame[Containers]:
+    return data.select(InputSchema.line.col.cast(int).alias(Containers.id.name)).pipe(
+        Containers.validate
     )
 
 
 @app.function
-def part_one(data: dy.DataFrame[ParsedSchema]) -> str:
+def part_one(data: dy.DataFrame[Containers]) -> str:
     return str(
-        data.group_by(ParsedSchema.id.name)
+        data.group_by(Containers.id.name)
         .agg(pl.len())
         .sort("len", descending=True)
         .head(3)
@@ -37,9 +37,9 @@ def part_one(data: dy.DataFrame[ParsedSchema]) -> str:
 
 
 @app.function
-def part_two(data: dy.DataFrame[ParsedSchema]) -> str:
+def part_two(data: dy.DataFrame[Containers]) -> str:
     return str(
-        data.group_by(ParsedSchema.id.name)
+        data.group_by(Containers.id.name)
         .agg(pl.len())
         .sort("len", descending=True)
         .tail(3)
@@ -50,7 +50,7 @@ def part_two(data: dy.DataFrame[ParsedSchema]) -> str:
 
 @app.function(hide_code=True)
 def get_day() -> Day:
-    return Day(DAY, ParsedSchema, parse, part_one, part_two)
+    return Day(DAY, Containers, parse, part_one, part_two)
 
 
 @app.cell(hide_code=True, expand_output=True)
