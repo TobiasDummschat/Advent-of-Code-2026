@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.15,<3.16"
 authors = [{ name = "Tobias Dummschat" }]
 dependencies = [
+  "dataframely>=3.1.4",
   "marimo>=0.26.1",
   "polars>=2.2.0",
   "prek>=0.6.0",
@@ -47,7 +48,17 @@ ignore = [
   "S101",  # assert is required in tests which we do in marimo here
   "CPY001",  # copyright notices
   "D100",  # docstrings in managed marimo notebooks
+  "D101",  # docstrings in managed marimo notebooks
+  "D103",  # docstrings in managed marimo notebooks
   "D104",  # docstrings in managed marimo notebooks
+  "ANN001",  # missing return type fine for cells
+  "ANN202",  # missing return type fine for cells
+]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*.py" = [
+  "T201",  # allow print in scripts
+  "INP001",  # no __init__.py in scripts
 ]
 
 [tool.ruff.lint.mccabe]
