@@ -7,7 +7,7 @@ with app.setup:
     import dataframely as dy
     import polars as pl
 
-    from advent_2026 import Day, InputSchema
+    from advent_2026.generics import Day, InputSchema
 
 
 @app.class_definition
@@ -51,20 +51,9 @@ def get_day() -> Day:
     return Day(1, ParsedSchema, parse, part_one, part_two)
 
 
-@app.cell
+@app.cell(expand_output=True)
 def _():
-    day_one = get_day()
-    return (day_one,)
-
-
-@app.cell
-def _(day_one):
-    day_one.test()
-
-
-@app.cell
-def _(day_one):
-    day_one.solve(1), day_one.solve(2)
+    get_day().run(with_tests=True).md()
 
 
 if __name__ == "__main__":
