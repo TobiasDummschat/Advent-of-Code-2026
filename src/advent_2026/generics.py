@@ -112,7 +112,7 @@ class Day[P: dy.Schema]:
 
         # Assert
         self.schema.validate(result)
-        assert not result.is_empty()
+        assert not result.is_empty(), "Parsed result is empty"
 
     def _test_solve(self, *, part: Part, example: bool) -> str:
         # Arrange
@@ -125,7 +125,7 @@ class Day[P: dy.Schema]:
 
         # Assert
         assert isinstance(solution, str)
-        if expected is None:
+        if not expected:
             raise UnknownSolutionError(solution)
         assert solution == expected, f"Expected {expected} but got {solution}"
         return solution

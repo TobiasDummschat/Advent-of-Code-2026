@@ -12,23 +12,22 @@ with app.setup(hide_code=True):
 
 
 @app.class_definition
-class ParsedSchema(dy.Schema):
-    raise NotImplementedError
+class ParsedSchema(dy.Schema): ...
 
 
 @app.function
 def parse(data: dy.DataFrame[InputSchema]) -> dy.DataFrame[ParsedSchema]:
-    raise NotImplementedError
+    return data.pipe(ParsedSchema.validate)
 
 
 @app.function
 def part_one(data: dy.DataFrame[ParsedSchema]) -> str:
-    raise NotImplementedError
+    return str(data.height)
 
 
 @app.function
 def part_two(data: dy.DataFrame[ParsedSchema]) -> str:
-    raise NotImplementedError
+    return str(data.height)
 
 
 @app.function(hide_code=True)
