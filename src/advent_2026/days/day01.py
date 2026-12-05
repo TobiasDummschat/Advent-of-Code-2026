@@ -9,7 +9,7 @@ with app.setup:
 
     from advent_2026.generics import Day, InputSchema
 
-    DAY = 1
+    DAY = int(__file__[-5:-3])
 
 
 @app.class_definition
