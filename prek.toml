@@ -18,13 +18,13 @@ hooks = [
 
 [[repos]]
 repo = "https://github.com/commitizen-tools/commitizen"
-rev = "v4.20.1"
+rev = "fb3d172721d67324b2b85cce07abe9caa3cea492"  # frozen: v4.20.1
 hooks = [{ id = "commitizen", stages = ["commit-msg"] }]
 
 [[repos]]
 hooks = [{ id = "mdformat", additional_dependencies = ["mdformat-toc>=0.5.0"] }]
 repo = "https://github.com/hukkin/mdformat"
-rev = "1.0.0"
+rev = "82912cdaea4fb830f751504486a7879c70526547"  # frozen: 1.0.0
 
 [[repos]]
 hooks = [
@@ -42,11 +42,11 @@ hooks = [
   },
 ]
 repo = "https://github.com/tombi-toml/tombi-pre-commit"
-rev = "v1.11.4"
+rev = "26cd0bb1497f53caf41ea4990acfca823d866cef"  # frozen: v1.11.4
 
 [[repos]]
 repo = "https://github.com/astral-sh/ruff-pre-commit"
-rev = "v0.17.6"  # Ruff version.
+rev = "9026c9127e153371d7a78dfcb0c45ae2046a3d10"  # frozen: v0.17.6
 hooks = [
   { id = "ruff-format", types_or = ["python", "pyi", "markdown"] },
   { id = "ruff-check", args = ["--fix"], types_or = ["python", "pyi"] },
@@ -55,9 +55,9 @@ hooks = [
 [[repos]]
 hooks = [{ id = "uv-lock", args = ["--locked"] }]
 repo = "https://github.com/astral-sh/uv-pre-commit"
-rev = "0.13.13"
+rev = "a4082238db3c89d91d857df2399780762c2cdf73"  # frozen: 0.13.13
 
 [[repos]]
 repo = "https://github.com/astral-sh/ty-pre-commit"
-rev = "v1.2.0"
+rev = "215bb92118226d035c9249075d1fe9808f8482f2"  # frozen: v1.2.0
 hooks = [{ id = "ty" }]
