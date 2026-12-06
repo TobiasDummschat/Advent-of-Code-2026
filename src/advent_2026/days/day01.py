@@ -7,7 +7,7 @@ with app.setup(hide_code=True):
     import dataframely as dy
     import polars as pl
 
-    from advent_2026.generics import Day, InputSchema
+    from advent_2026.generics import Day, Input
 
     DAY = int(__file__[-5:-3])
 
@@ -18,8 +18,8 @@ class Containers(dy.Schema):
 
 
 @app.function
-def parse(data: dy.DataFrame[InputSchema]) -> dy.DataFrame[Containers]:
-    return data.select(InputSchema.line.col.cast(int).alias(Containers.id.name)).pipe(
+def parse(data: Input) -> dy.DataFrame[Containers]:
+    return data.select(pl.col("line").cast(int).alias(Containers.id.name)).pipe(
         Containers.validate
     )
 
@@ -50,7 +50,13 @@ def part_two(data: dy.DataFrame[Containers]) -> str:
 
 @app.function(hide_code=True)
 def get_day() -> Day:
-    return Day(DAY, Containers, parse, part_one, part_two)
+    return Day(
+        day=DAY,
+        parsed_schema=Containers,
+        parse=parse,
+        part_one=part_one,
+        part_two=part_two,
+    )
 
 
 @app.cell(hide_code=True, expand_output=True)

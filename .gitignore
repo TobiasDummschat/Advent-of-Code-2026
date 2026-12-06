@@ -9,5 +9,5 @@ wheels/
 # Virtual environments
 .venv
 
-# Actual solutions
-data/*/solution.txt
+# Solutions
+data/*/index.toml

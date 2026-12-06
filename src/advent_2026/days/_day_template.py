@@ -32,7 +32,13 @@ def part_two(data: dy.DataFrame[ParsedSchema]) -> str:
 
 @app.function(hide_code=True)
 def get_day() -> Day:
-    return Day(DAY, ParsedSchema, parse, part_one, part_two)
+    return Day(
+        day=DAY,
+        parsed_schema=ParsedSchema,
+        parse=parse,
+        part_one=part_one,
+        part_two=part_two,
+    )
 
 
 @app.cell(hide_code=True, expand_output=True)
