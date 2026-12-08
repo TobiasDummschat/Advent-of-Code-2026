@@ -35,7 +35,7 @@ class UnknownSolutionError(Exception): ...
 class Result(BaseModel):
     name: str
     type: Literal["success", "skip", "failure"]
-    details: str | mo.Html | None = None
+    details: Answer | mo.Html | None = None
 
     def md(self) -> mo.Html:
         kind = {
@@ -98,7 +98,7 @@ class Day[P: dy.Schema](BaseModel):
         if not use_examples:
             return [
                 InputWithMaybeAnswer(
-                    input=self._get_input_from_file("input.txt"),
+                    input=self._get_input_from_file("main"),
                     answer=index_part.main,
                 )
             ]
@@ -141,7 +141,7 @@ class Day[P: dy.Schema](BaseModel):
         ]
 
     def _get_input_from_file(self, filename: str) -> Input:
-        path = self._directory / filename
+        path = self._directory.joinpath(*filename.split("/")).with_suffix(".txt")
         path.touch(exist_ok=True)
         return InputSchema.validate(pl.read_lines(path))
 
@@ -158,38 +158,38 @@ class Day[P: dy.Schema](BaseModel):
             .pipe(self._get_solver(part))
         )
 
-    def run(self, *, with_tests: bool = False) -> Result:
-        tasks = self._get_tasks(with_tests=with_tests)
+    def run(self, *, with_parse: bool, with_examples: bool) -> Result:
+        tasks = self._get_tasks(with_parse=with_parse, with_examples=with_examples)
         results = run_tests(tasks)
         return to_overall_result(f"Day {self.day} results", results)
 
     def _get_tasks(
-        self, *, with_tests: bool
+        self, *, with_parse: bool, with_examples: bool
     ) -> Mapping[str, tuple[Callable[[Part, bool], SubtaskResults], Part, bool]]:
-        return (
-            {
-                **{
-                    f"Parse {'examples of' if e else 'actual'} part {p}": (
+        return {
+            **(
+                {
+                    f"Parse {'examples of ' if e else ''}part {p}": (
                         self._test_parse,
                         p,
                         e,
                     )
                     for p in [1, 2]
-                    for e in [True, False]
-                },
-                **{
-                    f"Solve {'examples of' if e else 'actual'} part {p}": (
-                        self._test_solve,
-                        p,
-                        e,
-                    )
-                    for p in [1, 2]
-                    for e in [True, False]
-                },
-            }
-            if with_tests
-            else {f"Solve part {p}": (self._test_solve, p, False) for p in [1, 2]}
-        )
+                    for e in sorted({False, with_examples})
+                }
+                if with_parse
+                else {}
+            ),
+            **{
+                f"Solve {'examples of ' if e else ''}part {p}": (
+                    self._test_solve,
+                    p,
+                    e,
+                )
+                for p in [1, 2]
+                for e in sorted({False, with_examples}, reverse=True)
+            },
+        }
 
     def _test_parse(self, part: Part, use_examples: bool) -> SubtaskResults:  # noqa: FBT001
         inputs = (

@@ -64,7 +64,7 @@ def get_day() -> Day:
 
 @app.cell(hide_code=True, expand_output=True)
 def _():
-    get_day().run(with_tests=True).md()
+    get_day().run(with_parse=True, with_examples=True).md()
 
 
 if __name__ == "__main__":
